@@ -1,13 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Spooler – self-hosted 3D printer dashboard</title>
-<link rel="canonical" href="https://spooler-v2.github.io/spooler-v2/">
-<meta http-equiv="refresh" content="0; url=https://spooler-v2.github.io/spooler-v2/">
-<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spooler – open-source Elegoo Centauri Carbon tools</title>
+<meta name="description" content="Spooler: a free, self-hosted dashboard and print queue for Elegoo Centauri Carbon (CC1 and CC2) printers, with Spoolman filament tracking. Open source.">
+<link rel="canonical" href="https://spooler-v2.github.io/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spooler – open-source tools for Elegoo Centauri Carbon printers">
+<meta property="og:description" content="A free, self-hosted dashboard for Elegoo Centauri Carbon printers, and the projects built around it.">
+<meta property="og:url" content="https://spooler-v2.github.io/">
+<meta property="og:image" content="https://spooler-v2.github.io/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spooler's dashboard with two Centauri Carbon printers">
+<meta property="og:site_name" content="Spooler">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+[
+ {"@context": "https://schema.org", "@type": "Organization", "name": "Spooler", "url": "https://spooler-v2.github.io/",
+  "logo": "https://spooler-v2.github.io/assets/icon-512.png", "sameAs": ["https://github.com/spooler-v2"]},
+ {"@context": "https://schema.org", "@type": "WebSite", "name": "Spooler", "url": "https://spooler-v2.github.io/"}
+]
+</script>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<p>Spooler lives at <a href="https://spooler-v2.github.io/spooler-v2/">spooler-v2.github.io/spooler-v2</a>.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="./" aria-label="Spooler home"><img src="assets/icon.svg" alt="" width="32" height="32">Spooler</a>
+		<nav aria-label="Main">
+			<a href="./" aria-current="page">Home</a>
+			<a href="spooler/">Spooler</a>
+			<a href="#projects">Projects</a>
+			<a href="#build">Build on it</a>
+			<a href="/spooler-v2/demo/">Demo</a>
+			<a href="https://github.com/spooler-v2">GitHub</a>
+		</nav>
+	</div>
+</header>
+
+<main id="main">
+	<div class="wrap">
+		<div class="hero">
+			<p class="eyebrow">Open source · self-hosted · no cloud</p>
+			<h1>Open-source tools for your Elegoo Centauri Carbon printers</h1>
+			<p class="lead">Spooler runs your CC1 and CC2 printers from one browser tab or your phone, on your own network: live camera, a print queue for home or a small self-hosted print farm, Spoolman filament tracking and a ping when something needs you. Free, and built so other projects can grow around it.</p>
+			<div class="actions">
+				<a class="btn primary" href="spooler/#install">Install Spooler</a>
+				<a class="btn" href="/spooler-v2/demo/">Try the demo</a>
+				<a class="btn" href="spooler/#features">See the features</a>
+			</div>
+		</div>
+	</div>
+
+	<section aria-labelledby="spooler">
+		<div class="wrap feature">
+			<div>
+				<span class="badge">● Stable · v2.5</span>
+				<h2 id="spooler" style="margin-top:0.875rem">Spooler</h2>
+				<p class="sub" style="margin-bottom:0">The self-hosted Centauri Carbon dashboard and print queue at the centre of it all. Several printers on one screen, a queue for a small print farm, print requests from family and friends, and every gram booked to the right spool.</p>
+				<ul class="checks">
+					<li>Centauri Carbon 1 and 2, with Canvas slots</li>
+					<li>Print queue with an Inbox for requests and slicer uploads</li>
+					<li>Spoolman filament tracking for CC1 and CC2, safe through restarts and outages</li>
+					<li>Push, ntfy, Telegram, Discord and webhooks, with a picture</li>
+				</ul>
+				<div class="actions">
+					<a class="btn primary" href="spooler/">The Spooler dashboard</a>
+					<a class="btn" href="https://github.com/spooler-v2/spooler-v2">Source</a>
+				</div>
+			</div>
+			<div class="shot">
+				<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+				<picture>
+					<source srcset="images/dashboard-dark.webp" media="(prefers-color-scheme: dark)">
+					<img src="images/dashboard-light.webp" width="1600" height="1000" fetchpriority="high" alt="Spooler's Printers page: two Centauri Carbon printers, one printing with its live camera, progress, spool and temperatures">
+				</picture>
+			</div>
+		</div>
+	</section>
+
+	<section id="projects" aria-labelledby="projects-h">
+		<div class="wrap">
+			<h2 id="projects-h">Projects</h2>
+			<p class="sub">Spooler is the core. Everything else builds on it, and lives here as it arrives.</p>
+			<div class="grid">
+				<a class="card project" href="spooler/">
+					<div class="head"><h3>Spooler</h3><span class="badge">Stable</span></div>
+					<p>Dashboard, print queue, requests, filament tracking and notifications for your own printers.</p>
+				</a>
+				<a class="card project" href="/spooler-v2/demo/">
+					<div class="head"><h3>Web demo</h3><span class="badge info">Live</span></div>
+					<p>The real Spooler interface with made-up printers, right in your browser. Nothing to install, nothing is saved.</p>
+				</a>
+				<a class="card project" href="https://github.com/spooler-v2/spooler-v2/discussions/163">
+					<div class="head"><h3>Plugins</h3><span class="badge muted">In progress · v3</span></div>
+					<p>Optional features as plugins on top of the core, so Spooler stays small and you add what you need.</p>
+				</a>
+				<a class="card project dashed" href="https://github.com/spooler-v2/spooler-v2/discussions">
+					<div class="head"><h3>Your project</h3></div>
+					<p>Built something on Spooler: a plugin, a slicer workflow, a Home Assistant setup? Tell us, and it can live here.</p>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section id="build" aria-labelledby="build-h">
+		<div class="wrap">
+			<h2 id="build-h">Build on it</h2>
+			<p class="sub">Spooler is meant to be a base. These are the ways in today.</p>
+			<div class="grid">
+				<div class="card">
+					<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div>
+					<h3>External API</h3>
+					<p>Printers, history and statistics, print requests and reference numbers for your own tools, with scoped API keys. <a href="https://github.com/spooler-v2/spooler-v2/blob/dev/docs/external-api.md">Read the API</a></p>
+				</div>
+				<div class="card">
+					<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1"/></svg></div>
+					<h3>MQTT and Home Assistant</h3>
+					<p>Status, temperatures, progress, filament and snapshots on your own broker, with Home Assistant discovery.</p>
+				</div>
+				<div class="card">
+					<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></svg></div>
+					<h3>Webhooks and buttons</h3>
+					<p>Your own buttons that call a webhook, and notifications sent anywhere that takes one.</p>
+				</div>
+				<div class="card">
+					<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></div>
+					<h3>Slicers</h3>
+					<p>OrcaSlicer, Elegoo Slicer, PrusaSlicer and Cura send straight into the queue's Inbox. Coming in v3: OrcaSlicer filament sync with your Spoolman spools.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section aria-labelledby="join-h">
+		<div class="wrap">
+			<h2 id="join-h">Help make it better</h2>
+			<p class="sub">Spooler is built and tested on a handful of printers. A report from yours, an idea or a pull request helps more than you'd think.</p>
+			<div class="actions">
+				<a class="btn primary" href="https://github.com/spooler-v2/spooler-v2/issues/new/choose">Report or share a test</a>
+				<a class="btn" href="https://github.com/spooler-v2/spooler-v2/blob/dev/CONTRIBUTING.md">How to contribute</a>
+				<a class="btn" href="https://github.com/spooler-v2/spooler-v2/discussions">Discussions</a>
+			</div>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<div class="cols">
+			<div><h2 class="foot-h">Spooler</h2><ul><li><a href="spooler/">Features</a></li><li><a href="spooler/#install">Install</a></li><li><a href="/spooler-v2/demo/">Demo</a></li></ul></div>
+			<div><h2 class="foot-h">Code</h2><ul><li><a href="https://github.com/spooler-v2/spooler-v2">Source</a></li><li><a href="https://github.com/spooler-v2/spooler-v2/releases">Releases</a></li><li><a href="https://github.com/spooler-v2/spooler-v2/issues">Issues</a></li></ul></div>
+			<div><h2 class="foot-h">Community</h2><ul><li><a href="https://github.com/spooler-v2/spooler-v2/discussions">Discussions</a></li><li><a href="https://github.com/spooler-v2/spooler-v2/blob/dev/CONTRIBUTING.md">Contribute</a></li></ul></div>
+		</div>
+		Free software under the <a href="https://github.com/spooler-v2/spooler-v2/blob/main/LICENSE">AGPL-3.0</a>. Not affiliated with or endorsed by ELEGOO, Prusa Research or the Klipper/Moonraker projects.
+	</div>
+</footer>
 </body>
 </html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<!-- Keep in sync with README.md: when the README changes (features, install, supported printers), review this page and update it too. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spooler – self-hosted Elegoo Centauri Carbon dashboard</title>
+<meta name="description" content="Run your Elegoo Centauri Carbon (CC1 &amp; CC2) printers from one tab: live camera, print queue, Spoolman filament tracking, notifications. Free, open source.">
+<link rel="canonical" href="https://spooler-v2.github.io/spooler/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spooler – self-hosted Elegoo Centauri Carbon dashboard">
+<meta property="og:description" content="Several printers in one tab, live camera, notifications with pictures, Spoolman filament tracking. Free and open source.">
+<meta property="og:url" content="https://spooler-v2.github.io/spooler/">
+<meta property="og:image" content="https://spooler-v2.github.io/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spooler's dashboard with two Centauri Carbon printers">
+<meta property="og:site_name" content="Spooler">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Structured data. The FAQ mirrors the Questions section below: change both together. -->
+<script type="application/ld+json">
+[
+ {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Spooler",
+  "description": "Self-hosted dashboard and print queue for Elegoo Centauri Carbon (CC1 and CC2) 3D printers, with live camera, Spoolman filament tracking, print requests and notifications.",
+  "url": "https://spooler-v2.github.io/spooler/", "image": "https://spooler-v2.github.io/images/og.png",
+  "softwareVersion": "2.5.0", "downloadUrl": "https://github.com/spooler-v2/spooler-v2/releases/latest",
+  "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, Docker",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true,
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html", "sameAs": ["https://github.com/spooler-v2/spooler-v2"]},
+ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://spooler-v2.github.io/"},
+  {"@type": "ListItem", "position": 2, "name": "Spooler", "item": "https://spooler-v2.github.io/spooler/"}]},
+ {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  {"@type": "Question", "name": "Does it need internet or an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs on your own network. Internet is only used for optional things you switch on yourself, such as push or Telegram notifications."}},
+  {"@type": "Question", "name": "Does it replace Spoolman?", "acceptedAnswer": {"@type": "Answer", "text": "No, it works with it. Spoolman keeps your spool inventory, and Spooler tells it how much each print used. The Docker setup starts both."}},
+  {"@type": "Question", "name": "Can I use it on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open it in the phone's browser and choose Add to Home Screen. Use HTTPS (port 8443, or Tailscale serve) for the full app experience."}},
+  {"@type": "Question", "name": "Is it safe to leave on?", "acceptedAnswer": {"@type": "Answer", "text": "It is password protected, supports HTTPS and uses scoped API keys. Do not expose it directly to the internet; use a VPN such as Tailscale for access from outside your home."}},
+  {"@type": "Question", "name": "Is it affiliated with ELEGOO?", "acceptedAnswer": {"@type": "Answer", "text": "No. Spooler is an independent project. ELEGOO and Centauri Carbon are trademarks of their respective owners."}},
+  {"@type": "Question", "name": "Something does not work. What do I do?", "acceptedAnswer": {"@type": "Answer", "text": "Use Report bug in the footer of Spooler; it prepares a GitHub issue with your printer model and firmware and leaves out addresses and secrets."}}
+ ]}
+]
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="../" aria-label="Spooler home"><img src="../assets/icon.svg" alt="" width="32" height="32">Spooler</a>
+		<nav aria-label="Main">
+			<a href="../">Home</a>
+			<a href="./" aria-current="page">Spooler</a>
+			<a href="#features">Features</a>
+			<a href="#install">Install</a>
+			<a href="/spooler-v2/demo/">Demo</a>
+			<a href="https://github.com/spooler-v2/spooler-v2">GitHub</a>
+		</nav>
+	</div>
+</header>
+
+<main id="main">
+	<div class="wrap">
+		<div class="hero">
+			<p class="eyebrow">Spooler v2.5 · free and open source</p>
+			<h1>A self-hosted dashboard for your Centauri Carbon printers</h1>
+			<p class="lead">All your Elegoo Centauri Carbon (CC1 and CC2) printers in one browser tab or on your phone. Live camera, a print queue for one printer or a small farm, requests from family and friends, filament tracking with Spoolman and a history of every print. Nothing leaves your network.</p>
+			<div class="actions">
+				<a class="btn primary" href="#install">Install in two commands</a>
+				<a class="btn" href="/spooler-v2/demo/">Try the demo</a>
+			</div>
+		</div>
+		<div class="shot">
+			<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+			<picture>
+				<source srcset="../images/dashboard-dark.webp" media="(prefers-color-scheme: dark)">
+				<img src="../images/dashboard-light.webp" width="1600" height="1000" fetchpriority="high" alt="Spooler's Printers page: two Centauri Carbon printers, one printing with its live camera, progress, spool and temperatures">
+			</picture>
+		</div>
+	</div>
+
+	<section id="why" aria-labelledby="why-h" style="border-top:0">
+		<div class="wrap">
+			<h2 id="why-h">Why Spooler</h2>
+			<p class="sub">Made for people who print at home or run a few printers, and want to see and steer all of it without a cloud account.</p>
+			<div class="grid">
+				<div class="card"><h3>All printers in one place</h3><p>Status, progress, temperatures and the camera for every printer on one screen, also on your phone as an installable app.</p></div>
+				<div class="card"><h3>Spoolman for CC1 and CC2</h3><p>Links the Canvas slots to your Spoolman spools and deducts what each print really used, from the right spool, even if Spoolman was down.</p></div>
+				<div class="card"><h3>Tells you when something is wrong</h3><p>Push, ntfy, Telegram, Discord or a webhook for finished, paused or failed prints, with a camera picture if you like.</p></div>
+				<div class="card"><h3>Yours, not a cloud</h3><p>Runs on your own server. Open source (AGPL-3.0), password protected, with HTTPS and scoped API keys.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section id="features" aria-labelledby="features-h">
+		<div class="wrap">
+			<h2 id="features-h">What it does</h2>
+			<p class="sub">The screenshots follow your system: light or dark, as Spooler itself does.</p>
+			<div class="gallery two">
+				<figure>
+					<div class="shot"><picture><source srcset="../images/queue-dark.webp" media="(prefers-color-scheme: dark)"><img src="../images/queue-light.webp" width="1600" height="1000" loading="lazy" alt="The queue: an Inbox with print requests to approve, and how long each printer's jobs will take"></picture></div>
+					<figcaption><strong>Print queue for a small print farm.</strong> Jobs wait for a free printer and start only when you say the plate is clear. Slicers send straight into the Inbox; a board view lets you drag a job onto a printer.</figcaption>
+				</figure>
+				<figure>
+					<div class="shot"><picture><source srcset="../images/requests-dark.webp" media="(prefers-color-scheme: dark)"><img src="../images/requests-light.webp" width="1600" height="1000" loading="lazy" alt="Print requests: who asked, with a link, colour and how many, and where each request is"></picture></div>
+					<figcaption><strong>Print requests.</strong> Family and friends ask with a link, files or pictures, on a public page without a login, and follow their request until it is printed.</figcaption>
+				</figure>
+				<figure>
+					<div class="shot"><picture><source srcset="../images/spools-dark.webp" media="(prefers-color-scheme: dark)"><img src="../images/spools-light.webp" width="1600" height="1000" loading="lazy" alt="Spools stacked by brand, material and colour, with what is left on each"></picture></div>
+					<figcaption><strong>Filament tracking.</strong> Live grams per print, slots linked to Spoolman, a ledger that keeps trying when Spoolman is down, and low spool warnings.</figcaption>
+				</figure>
+				<figure>
+					<div class="shot"><picture><source srcset="../images/stats-dark.webp" media="(prefers-color-scheme: dark)"><img src="../images/stats-light.webp" width="1600" height="1000" loading="lazy" alt="Statistics: prints, success rate, print time and filament over time"></picture></div>
+					<figcaption><strong>History and statistics.</strong> Every print with its picture, per period and printer, with reference numbers and CSV export.</figcaption>
+				</figure>
+			</div>
+
+			<div class="grid" style="margin-top:2rem">
+				<div class="card"><h3>Live status and control</h3><p>Layers, percentage and time left. Pause, resume, stop, speed and the light; upload and start files from the browser.</p></div>
+				<div class="card"><h3>Service logbook</h3><p>Note what you did to each printer and get a reminder after a number of print hours or days, with past error codes.</p></div>
+				<div class="card"><h3>Several users</h3><p>Logins with roles that decide what each person may do and which printers they see. Everyone picks their own notifications.</p></div>
+				<div class="card"><h3>Advanced control <span class="badge muted">optional</span></h3><p>For the CC2: temperatures, fans, moving and homing, levelling and calibration, with a guard that turns forgotten heat off.</p></div>
+				<div class="card"><h3>Spaghetti detection <span class="badge muted">optional</span></h3><p>Watches running prints through the camera with an Obico detector you run yourself, and tells you with a picture.</p></div>
+				<div class="card"><h3>MQTT and Home Assistant <span class="badge muted">optional</span></h3><p>Status, progress, filament and snapshots on your own broker, with Home Assistant discovery.</p></div>
+				<div class="card"><h3>OrcaSlicer filament sync <span class="badge info">coming in v3</span></h3><p>OrcaSlicer sees Spooler as a printer, uploads to it and takes its filaments from your Spoolman spools.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section id="install" aria-labelledby="install-h">
+		<div class="wrap">
+			<h2 id="install-h">Install</h2>
+			<p class="sub">You need <a href="https://docs.docker.com/get-docker/">Docker</a> on a computer on the same network as your printers: 64-bit (amd64 or arm64), about 1 GB RAM and 2 GB disk. Spooler itself idles around 40 MB.</p>
+			<ol class="steps">
+				<li>Get the compose file and start it:
+<pre>curl -fsSL https://raw.githubusercontent.com/spooler-v2/spooler-v2/main/docker-compose.yml -o docker-compose.yml
+docker compose up -d</pre></li>
+				<li>Open <code>http://&lt;server-ip&gt;:8080</code> and create your account. Spooler finds the printers on the network by itself.</li>
+				<li>To update later: <code>docker compose pull &amp;&amp; docker compose up -d</code></li>
+			</ol>
+			<p style="color:var(--muted-foreground)">Without Docker? The <a href="https://github.com/spooler-v2/spooler-v2#option-b--python-no-docker">README</a> describes a plain Python install.</p>
+		</div>
+	</section>
+
+	<section id="printers" aria-labelledby="printers-h">
+		<div class="wrap">
+			<h2 id="printers-h">Supported printers</h2>
+			<p class="sub">Spooler tells you when a firmware version has not been tested yet; the README lists the tested versions.</p>
+			<div class="tablewrap">
+				<table>
+					<caption class="sr-only">Printers Spooler supports</caption>
+					<thead><tr><th scope="col">Printer</th><th scope="col">Status</th><th scope="col">What works</th></tr></thead>
+					<tbody>
+						<tr><td>Elegoo Centauri Carbon (CC1)</td><td><span class="badge">Supported</span></td><td>Status, camera, controls, upload, Canvas, light</td></tr>
+						<tr><td>Elegoo Centauri Carbon 2 (CC2)</td><td><span class="badge">Supported</span></td><td>Status, camera, controls, upload, Canvas, light</td></tr>
+						<tr><td>Prusa (PrusaLink)</td><td><span class="badge muted">Experimental</span></td><td>Basic monitoring</td></tr>
+						<tr><td>Klipper (Moonraker)</td><td><span class="badge muted">Experimental</span></td><td>Basic monitoring</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<section id="faq" aria-labelledby="faq-h">
+		<div class="wrap"><div class="faq">
+			<h2 id="faq-h">Questions</h2>
+			<details><summary>Does it need internet or an account?</summary><p>No. Everything runs on your own network. Internet is only used for optional things you switch on yourself, such as push or Telegram notifications.</p></details>
+			<details><summary>Does it replace Spoolman?</summary><p>No, it works with it. Spoolman keeps your spool inventory, and Spooler tells it how much each print used. The Docker setup starts both.</p></details>
+			<details><summary>Can I use it on my phone?</summary><p>Yes. Open it in the phone's browser and choose Add to Home Screen. Use HTTPS (port 8443, or Tailscale serve) for the full app experience.</p></details>
+			<details><summary>Is it safe to leave on?</summary><p>It is password protected, supports HTTPS and uses scoped API keys. Do not expose it directly to the internet; use a VPN such as Tailscale for access from outside your home.</p></details>
+			<details><summary>Is it affiliated with ELEGOO?</summary><p>No. Spooler is an independent project. ELEGOO and Centauri Carbon are trademarks of their respective owners.</p></details>
+			<details><summary>Something does not work. What do I do?</summary><p>Use <strong>Report bug</strong> in the footer of Spooler; it prepares a GitHub issue with your printer model and firmware and leaves out addresses and secrets.</p></details>
+		</div></div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<div class="cols">
+			<div><h2 class="foot-h">Spooler</h2><ul><li><a href="#features">Features</a></li><li><a href="#install">Install</a></li><li><a href="/spooler-v2/demo/">Demo</a></li></ul></div>
+			<div><h2 class="foot-h">Code</h2><ul><li><a href="https://github.com/spooler-v2/spooler-v2">Source</a></li><li><a href="https://github.com/spooler-v2/spooler-v2/releases">Releases</a></li><li><a href="https://github.com/spooler-v2/spooler-v2/issues">Issues</a></li></ul></div>
+			<div><h2 class="foot-h">Community</h2><ul><li><a href="https://github.com/spooler-v2/spooler-v2/discussions">Discussions</a></li><li><a href="https://github.com/spooler-v2/spooler-v2/blob/dev/CONTRIBUTING.md">Contribute</a></li></ul></div>
+		</div>
+		Free software under the <a href="https://github.com/spooler-v2/spooler-v2/blob/main/LICENSE">AGPL-3.0</a>. Not affiliated with or endorsed by ELEGOO, Prusa Research or the Klipper/Moonraker projects.
+	</div>
+</footer>
+</body>
+</html>
