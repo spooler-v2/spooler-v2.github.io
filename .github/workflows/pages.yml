@@ -1,0 +1,68 @@
+# Publishes the website, with the user guide under /guide/.
+# The guide's source is guide/ on spooler-v2/spooler-v2's v3 branch; that
+# repository is public, so it is checked out without a token.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * *"   # once a day, so guide changes merged into v3 appear
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+
+      - uses: actions/checkout@v4
+        with:
+          repository: spooler-v2/spooler-v2
+          ref: v3
+          path: spooler
+          sparse-checkout: guide
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: spooler/guide/package-lock.json
+
+      - name: Build the guide
+        working-directory: spooler/guide
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Put the site and the guide together
+        run: |
+          mkdir -p public
+          rsync -a --exclude .git --exclude .github --exclude README.md site/ public/
+          cp -r spooler/guide/build public/guide
+          touch public/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

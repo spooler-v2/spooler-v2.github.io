@@ -9,4 +9,6 @@ The website for the Spooler organisation: https://spooler-v2.github.io/
 
 A new project gets a card under **Projects** on the front page and, if it needs one, its own folder like `spooler/`. Add new pages to `sitemap.xml`.
 
+The user guide is built from `guide/` on the Spooler repository's `v3` branch by `.github/workflows/pages.yml` and served at `/guide/` (daily, on every push here, or by hand).
+
 The web demo stays at https://spooler-v2.github.io/spooler-v2/demo/ (built from the Spooler repo).
